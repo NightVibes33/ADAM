@@ -35,6 +35,7 @@ def main() -> None:
         "24A94425",
         "iPhone18,4",
         "24A437",
+        "iPhone17,3",
     ):
         assert value in targets
     assert "RCDemoTargetUnsupported" in runner
@@ -53,7 +54,12 @@ def main() -> None:
         "24A446 final nested run loop is disabled",
     ):
         assert invariant in duo
-    for value in ("0xfffffe000b7c8840", "0xfffffe000b87f948"):
+    for value in (
+        "0xfffffe000b7c8840",
+        "0xfffffe000b87f948",
+        "0xfffffff00b790280",
+        "KRWDuoRemoteCallTarget24A446H17Phone17_3",
+    ):
         assert value in offsets
 
     print("PASS")

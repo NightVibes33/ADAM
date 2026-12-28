@@ -26,6 +26,7 @@ The project is intended for iOS researchers and developers. The repository conta
 | --- | --- |
 | Research target | iOS 27 on A19 |
 | Device testing | Partial chain verified on iPhone Air (`iPhone18,4`), iOS 27.0 (`24A437`); no full-jailbreak compatibility matrix yet |
+| iPhone 16 target | `iPhone17,3` / iOS 27.0.1 (`24A446`) profile and RemoteCall offsets added; runtime result reported by the device owner |
 | Releases | Source code only. No packaged release is available on GitHub. |
 
 A research target alone does not establish a working jailbreak on a particular device. Experimental system software can cause instability or data loss. Keep it off your everyday phone.

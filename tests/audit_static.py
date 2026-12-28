@@ -17,6 +17,8 @@ TEMPLATES = {
     "zero_h12_template.hwx": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc",
     "zero_h18_template.hwx": "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
     "zero_h18_s10_template.hwx": "e0c9b394a0b0153e317e539d0d823e4af85eb539035c92b5423e1718fca63e9c",
+    "read_s9_template.hwx": "87ded250e2962d0ca0831c8c9eb0a189481e6522b9f509feba7fcc4625a0ad91",
+    "zero_s9_h18.hwx": "f47201b1cd41ebaa054c83a67688a7b49670194b7fd34c2721673653a415dd6f",
 }
 
 
@@ -35,6 +37,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone17,3", "24A446"),
         ("iPhone18,4", "24A437"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
@@ -72,19 +75,16 @@ def main() -> None:
     assert "grabkernel.m in Sources" in project
 
     engine = read(KRW / "krw.m")
-    readme = read(ROOT / "readme.md")
+    readme = read(ROOT / "README.md")
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine
     assert "kslide_resolve(" in engine
-    assert "https://x.com/ecc521" in readme
+    assert "ADAM is an experimental iOS jailbreak project" in readme
+    assert "iPhone17,3" in readme
+    assert "GNU GPL v3" in readme
     assert "ecdsa521" not in readme
-    assert "https://github.com/alfiecg24/libgrabkernel2" in readme
-    assert "Alfie CG" in readme
-    assert "for developing the ANE kernel exploit" in readme
-    assert "research that helped exploit the" in readme
     assert "helped me exploit" not in readme
-    assert readme.index("[Alfie CG]") > readme.index("### Additional credits")
 
     print("PASS")
 

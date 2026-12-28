@@ -30,6 +30,7 @@ Most executable code originates in Terminus and was carried into ADAM with A19 /
 | `Terminus.xcodeproj/`, `src/`, `resources/` (except `zero_h18_s10_template.hwx`), `tests/audit_static.py`, `docs/TERMINUS_README.md`, `LICENSE.txt` | Terminus upstream |
 | `sources/` | Terminus upstream; ADAM additions include the `iphone18,4-24A437` row in `sources/krw/target_profile.m` and A19 / iPhone Air layout work in `sources/krw/process_layout.m` |
 | `demo/` | Terminus upstream demo; ADAM additions include iPhone Air / `24A437` support in `demo/app/demo_target.{h,m}`, `demo/app/demo_run.m`, `demo/app/info.plist`, `demo/app/remotecall/offsets_24a94425.h` and `demo/app/remotecall/duo_milestone.m` |
+| `device_profiles/iphone17,3-24a446.json`, `resources/read_s9_template.hwx`, `resources/zero_s9_h18.hwx`, and the H17 target additions in `sources/`/`demo/` | Ported from the exact `iPhone17,3` / `24A446` profile and shared H17 RemoteCall offsets in [kolbicz/Cyanide-terminus](https://github.com/kolbicz/Cyanide-terminus); retain the upstream GPL-3.0 provenance. Runtime status is reported by the device owner. |
 | `tools/` | Terminus profile/model-building tools; ADAM additions include research-specific helpers |
 | `device_profiles/` (except `iphone18,4-24a437.json`) | Terminus exact-build derivation records |
 

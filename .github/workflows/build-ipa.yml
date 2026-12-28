@@ -1,0 +1,89 @@
+name: Build ADAM iOS 27 IPA
+
+concurrency:
+  group: adam-ios27-ipa
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26.4
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.4'
+
+      - name: Verify iOS 27 toolchain
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          test -d "$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun --sdk iphoneos --show-sdk-version | grep -E '^26\.'
+
+      - name: Build IPA for iOS 27 runtime
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project Terminus.xcodeproj \
+            -scheme Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ADAM.xcarchive" \
+            IPHONEOS_DEPLOYMENT_TARGET=27.0 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/Payload" "$RUNNER_TEMP/ADAM-iOS27-iphone16-unsigned.ipa"
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/ADAM.xcarchive/Products/Applications/Terminus.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          /usr/bin/zip -qry ADAM-iOS27-iphone16-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ADAM-iOS27-iphone16-unsigned-ipa
+          path: ${{ runner.temp }}/ADAM-iOS27-iphone16-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish iPhone 16 release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: adam-ios27.0.1-iphone16
+          name: ADAM iOS 27.0.1 — iPhone 16
+          target_commitish: ${{ github.sha }}
+          body: |
+            ADAM iOS 27.0.1 build for iPhone 16 (iPhone17,3) on build 24A446.
+
+            Included target profile:
+            - hwx_subtype=9
+            - RemoteCall layout for iPhone17,3 / 24A446
+            - Profile and HWX resources sourced from Cyanide-terminus
+
+            The IPA is unsigned for SideStore installation. On-device validation is user-reported; the GitHub Actions job verifies the archive and packaging path.
+          files: ${{ runner.temp }}/ADAM-iOS27-iphone16-unsigned.ipa
+          fail_on_unmatched_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
